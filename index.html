@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f9dbe4">
+    <meta name="apple-mobile-web-app-title" content="Kasara">
+    <title>Kasara</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1><b>Kasara</b></h1>
+        <p><b>Tempat setiap transaksi punya cerita</b>
+
+
+        </p>
+    </header>
+
+    <main>
+        <section id="pilih-bulan">
+            <button type="button" id="bulan-sebelum" class="btn-bulan">◀</button>
+            <h2 id="nama-bulan"></h2>
+            <button type="button" id="bulan-sesudah" class="btn-bulan">▶</button>
+        </section>
+
+        <section id="status-bulan">
+            <span id="label-status"></span>
+            <button type="button" id="btn-tutup">Tutup Bulan</button>
+        </section>
+
+        <section id="ringkasan">
+            <div class="kartu kartu-saldo">
+                <p class="kartu-label">Saldo</p>
+                <h2 id="saldo">Rp 0</h2>
+                <p class="kartu-sub">Saldo awal bulan: <span id="saldo-awal">Rp 0</span></p>
+            </div>
+
+            <div class="kartu">
+                <p class="kartu-label">Pemasukan</p>
+                <h2 id="total-pemasukan">Rp 0</h2>
+            </div>
+
+            <div class="kartu">
+                <p class="kartu-label">Pengeluaran</p>
+                <h2 id="total-pengeluaran">Rp 0</h2>
+            </div>
+        </section>
+
+        <section id="rekap-kategori">
+            <h2>Pengeluaran per Kategori</h2>
+
+            <div class="pie-wrap">
+                <svg id="pie" viewBox="0 0 200 200" role="img" aria-label="Diagram pie pengeluaran per kategori"></svg>
+            </div>
+
+            <ul id="list-kategori"></ul>
+        </section>
+
+        <section id="form-transaksi">
+            <h2 id="judul-form">Tambah Transaksi</h2>
+
+            <form id="form">
+                <div class="field">
+                    <label for="deskripsi">Deskripsi</label>
+                    <input type="text" id="deskripsi" placeholder="Contoh: Makan siang" required>
+                </div>
+
+                <div class="field">
+                    <label for="jumlah">Jumlah (Rp)</label>
+                    <input type="text" id="jumlah" inputmode="numeric" placeholder="Contoh: 25.000" autocomplete="off"
+                        required>
+                </div>
+
+                <div class="baris">
+                    <div class="field">
+                        <label for="jenis">Jenis</label>
+                        <select id="jenis">
+                            <option value="pemasukan">Pemasukan</option>
+                            <option value="pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="tanggal">Tanggal</label>
+                        <input type="date" id="tanggal" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="kategori">Kategori</label>
+                    <select id="kategori"></select>
+                </div>
+                <button type="submit" id="btn-submit">Tambah</button>
+                <button type="button" id="btn-batal" hidden>Batal</button>
+            </form>
+        </section>
+
+        <section id="daftar-transaksi">
+            <h2>Riwayat Transaksi</h2>
+
+            <ul id="list-transaksi"></ul>
+        </section>
+
+        <section id="cadangan">
+            <h2>Cadangan Data</h2>
+            <p class="cadangan-info">Simpan data ke file supaya aman, lalu impor lagi kalau pindah perangkat.</p>
+
+            <div class="cadangan-tombol">
+                <button type="button" id="btn-ekspor">Ekspor Data</button>
+                <button type="button" id="btn-impor">Impor Data</button>
+            </div>
+
+            <input type="file" id="file-impor" accept=".json,application/json" hidden>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-nama">Pencatat Keuangan buatan pacarmu tersayang</p>
+        <p class="footer-hak">&copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
